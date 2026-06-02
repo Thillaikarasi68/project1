@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row align-items-center py-5">
+    <div class="col-lg-6">
+        <h1 class="display-4 fw-bold mb-4">Find Your Next <span class="text-primary">Career Move</span></h1>
+        <p class="lead mb-5 text-muted">Join CareerConnect, the best job portal to connect with top recruiters and apply to your dream jobs with just one click.</p>
+        
+        <div class="search-box p-3 bg-white rounded-4 shadow-sm mb-4">
+            <form action="{% url 'jobs:list' %}" method="GET" class="row g-2">
+                <div class="col-md-5">
+                    <div class="input-group">
+                        <span class="input-group-text bg-transparent border-0"><i class="fas fa-search text-muted"></i></span>
+                        <input type="text" name="q" class="form-control border-0" placeholder="Job title, skills...">
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <div class="input-group">
+                        <span class="input-group-text bg-transparent border-0"><i class="fas fa-map-marker-alt text-muted"></i></span>
+                        <input type="text" name="location" class="form-control border-0" placeholder="City or remote">
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary w-100 h-100 rounded-3">Search</button>
+                </div>
+            </form>
+        </div>
+        
+        <div class="d-flex flex-wrap gap-4 mt-2">
+            <div class="stat-item text-center">
+                <h4 class="fw-bold mb-0">12k+</h4>
+                <small class="text-muted">Active Jobs</small>
+            </div>
+            <div class="stat-item text-center">
+                <h4 class="fw-bold mb-0">8k+</h4>
+                <small class="text-muted">Companies</small>
+            </div>
+            <div class="stat-item text-center">
+                <h4 class="fw-bold mb-0">25k+</h4>
+                <small class="text-muted">Job Seekers</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6 d-none d-lg-block">
+        <img src="https://img.freepik.com/free-vector/hiring-concept-illustration_114360-610.jpg" alt="Hero Image" class="img-fluid rounded-4">
+    </div>
+</div>
+
+<div class="py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold">Featured Categories</h3>
+        <a href="{% url 'jobs:list' %}" class="text-primary text-decoration-none fw-semibold">View All <i class="fas fa-arrow-right sm"></i></a>
+    </div>
+    <div class="row g-4">
+        {% for cat in "1234" %}
+        <div class="col-md-3">
+            <div class="card h-100 p-3 text-center border-0 shadow-sm category-card">
+                <div class="category-icon mb-3">
+                    <i class="fas fa-code fa-2x text-primary p-3 bg-light rounded-circle"></i>
+                </div>
+                <h5 class="fw-bold">Software Development</h5>
+                <p class="text-muted small mb-0">1.2k Jobs available</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="bg-primary text-white p-5 rounded-4 mt-5 text-center">
+    <h2 class="fw-bold mb-3">Are you an Employer?</h2>
+    <p class="lead mb-4">Post your jobs today and hire the best talent for your company.</p>
+    <a href="{% url 'accounts:register_recruiter' %}" class="btn btn-light btn-lg px-5">Post a Job for Free</a>
+</div>
+{% endblock %}

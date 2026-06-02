@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-12">
+        <h2 class="fw-bold mb-1">Hello, {{ user.username }}!</h2>
+        <p class="text-muted">Here's what's happening with your job search.</p>
+    </div>
+    
+    <!-- Stats -->
+    <div class="col-md-4">
+        <div class="card p-4 border-0 shadow-sm bg-primary text-white">
+            <h6 class="text-white-50 mb-1">Total Applications</h6>
+            <h2 class="fw-bold mb-0">{{ apps_count }}</h2>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-4 border-0 shadow-sm bg-success text-white">
+            <h6 class="text-white-50 mb-1">Shortlisted</h6>
+            <h2 class="fw-bold mb-0">0</h2> <!-- Implement real logic if possible -->
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-4 border-0 shadow-sm bg-warning text-dark">
+            <h6 class="text-black-50 mb-1">Saved Jobs</h6>
+            <h2 class="fw-bold mb-0">{{ saved_count }}</h2>
+        </div>
+    </div>
+    
+    <div class="col-lg-8">
+        <div class="card p-4 border-0 shadow-sm h-100">
+            <h5 class="fw-bold mb-4">Recommended Jobs</h5>
+            {% for job in recent_jobs %}
+                <div class="d-flex align-items-center mb-4 pb-4 border-bottom last-border-0">
+                    <div class="flex-shrink-0 me-3">
+                         <div class="bg-light p-3 rounded-3 text-primary"><i class="fas fa-briefcase"></i></div>
+                    </div>
+                    <div class="flex-grow-1">
+                        <h6 class="fw-bold mb-1"><a href="{% url 'jobs:detail' job.pk %}" class="text-decoration-none text-dark">{{ job.title }}</a></h6>
+                        <p class="small text-muted mb-0">{{ job.company.name }} &bull; {{ job.location }}</p>
+                    </div>
+                    <div class="text-end">
+                        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill">{{ job.job_type }}</span>
+                    </div>
+                </div>
+            {% endfor %}
+            <a href="{% url 'jobs:list' %}" class="btn btn-light w-100 border-0">See More Jobs</a>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card p-4 border-0 shadow-sm mb-4">
+            <h5 class="fw-bold mb-4">Profile Strength</h5>
+            <div class="progress mb-3" style="height: 10px;">
+                <div class="progress-bar bg-primary" role="progressbar" style="width: 75%;"></div>
+            </div>
+            <p class="small text-muted">Your profile is 75% complete. Add your experience to stand out!</p>
+            <a href="{% url 'accounts:profile' %}" class="btn btn-outline-primary btn-sm">Complete Profile</a>
+        </div>
+        
+        <div class="card p-4 border-0 shadow-sm">
+            <h5 class="fw-bold mb-4">Recent Status Updates</h5>
+            <div class="alert alert-success border-0 small mb-2">
+                <i class="fas fa-check-circle me-1"></i> Your application for Senior Developer was Shortlisted.
+            </div>
+            <a href="{% url 'applications:history' %}" class="text-primary text-decoration-none small fw-bold">View Application History</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
